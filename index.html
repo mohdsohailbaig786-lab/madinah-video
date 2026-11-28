@@ -29,7 +29,17 @@ const CONFIG = {
    "style": "ur",
    "urdu": "دھڑک اٹھے گا یہ دل",
    "roman": "Dhadak uthega ye dil",
-   "arabic": "سكينة"
+   "arabic": "سكينة",
+   "phrases": [
+    {
+     "urdu": "دھڑک اٹھے گا",
+     "roman": "Dhadak uthega"
+    },
+    {
+     "urdu": "یہ دل",
+     "roman": "ye dil"
+    }
+   ]
   },
   {
    "start": 6,
@@ -38,7 +48,25 @@ const CONFIG = {
    "style": "ur",
    "urdu": "دلِ بسمل کا اس در پر تماشا ہم بھی دیکھیں گے",
    "roman": "Dil-e-bismil ka is dar par tamasha hum bhi dekhenge",
-   "arabic": "المحبة"
+   "arabic": "المحبة",
+   "phrases": [
+    {
+     "urdu": "دلِ بسمل کا",
+     "roman": "Dil-e-bismil ka"
+    },
+    {
+     "urdu": "اس در پر",
+     "roman": "is dar par"
+    },
+    {
+     "urdu": "تماشا",
+     "roman": "tamasha"
+    },
+    {
+     "urdu": "ہم بھی دیکھیں گے",
+     "roman": "hum bhi dekhenge"
+    }
+   ]
   },
   {
    "start": 20,
@@ -47,7 +75,17 @@ const CONFIG = {
    "style": "ur",
    "urdu": "دلِ بسمل کا اس در پر تماشا ہم بھی دیکھیں گے",
    "roman": "Dil-e-bismil ka is dar par tamasha hum bhi dekhenge",
-   "arabic": "المحبة"
+   "arabic": "المحبة",
+   "phrases": [
+    {
+     "urdu": "دلِ بسمل کا اس در پر",
+     "roman": "Dil-e-bismil ka is dar par"
+    },
+    {
+     "urdu": "تماشا ہم بھی دیکھیں گے",
+     "roman": "tamasha hum bhi dekhenge"
+    }
+   ]
   },
   {
    "start": 26,
@@ -56,7 +94,17 @@ const CONFIG = {
    "style": "ur",
    "urdu": "ہمیں بلوائیں گے آقا، مدینہ ہم بھی دیکھیں گے",
    "roman": "Humein bulwayenge Aqa, Madina hum bhi dekhenge",
-   "arabic": "المدينة المنورة"
+   "arabic": "المدينة المنورة",
+   "phrases": [
+    {
+     "urdu": "ہمیں بلوائیں گے آقا",
+     "roman": "Humein bulwayenge Aqa"
+    },
+    {
+     "urdu": "مدینہ ہم بھی دیکھیں گے",
+     "roman": "Madina hum bhi dekhenge"
+    }
+   ]
   },
   {
    "start": 33,
@@ -65,10 +113,20 @@ const CONFIG = {
    "style": "ur",
    "urdu": "ہم کو بلانا، یا رسول اللہ — صلی اللہ علیہ وسلم",
    "roman": "Hum ko bulana, Ya Rasool Allah — Sallallahu Alaihi Wasallam",
-   "arabic": "يا رسول الله — صلى الله عليه وسلم"
+   "arabic": "يا رسول الله — صلى الله عليه وسلم",
+   "phrases": [
+    {
+     "urdu": "ہم کو بلانا",
+     "roman": "Hum ko bulana"
+    },
+    {
+     "urdu": "یا رسول اللہ",
+     "roman": "Ya Rasool Allah"
+    }
+   ]
   }
  ],
- "captionStyle": "Mixed Urdu / Roman / Arabic; word stagger; owner-confirmed Hum Ko Bulana excerpt",
+ "captionStyle": "Editorial kinetic poster: changing phrase compositions, oversized Roman type and Urdu calligraphy; reference-inspired, not exact font reproduction",
  "hook": {
   "enabled": true,
   "start": 0,
@@ -94,14 +152,17 @@ function draw(){let W=canvas.width,H=canvas.height,k=W/720;ctx.setTransform(k,0,
  if(!reduced)for(let i=0;i<18;i++){let x=(i*113.7+Math.sin(t*.13+i)*14)%720,y=(i*167.3-t*(2+i%3)+2560)%1280;ctx.globalAlpha=.12+.12*Math.sin(t*.4+i);ctx.fillStyle='#ead59b';ctx.beginPath();ctx.arc(x,y,1+i%2,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
  ctx.textAlign='center';ctx.direction='ltr';ctx.fillStyle='#d3bf87';ctx.font='500 16px Inter,system-ui';ctx.fillText('M A D I N A H   M U N A W W A R A H',360,85);
  let ct=t-CONFIG.captionDelay,hook=CONFIG.hook,hookOn=hook?.enabled&&ct>=hook.start&&ct<hook.end,cap=CONFIG.captions.find(c=>ct>=c.start&&ct<c.end)||(hookOn?{start:hook.start,end:hook.end,urdu:'',roman:'',arabic:''}:null);
- if(cap){let age=ct-cap.start,left=cap.end-ct,fade=reduced?1:Math.max(0,Math.min(1,left/.5));
- function words(text,style,size,y,max,lh,color,delay,isHook=false,elapsed=age,opacity=fade){ctx.font=font(style,size);let lines=wrap(text,max),rtl=style!=='roman',n=0;ctx.direction=rtl?'rtl':'ltr';for(let j=0;j<lines.length;j++){let ws=lines[j].split(/\s+/),gap=ctx.measureText(' ').width,width=ws.reduce((s,w)=>s+ctx.measureText(w).width,0)+gap*(ws.length-1),x=rtl?360+width/2:360-width/2;for(let w of ws){let ww=ctx.measureText(w).width,cx=rtl?x-ww/2:x+ww/2,q=reduced?1:Math.max(0,Math.min(1,(elapsed-delay-n*(isHook?.20:.11))/.5)),ease=1-Math.pow(1-q,3);if(q>0){ctx.save();ctx.translate(cx,y+j*lh+(1-ease)*9);let scale=isHook?.84+.16*ease:.94+.06*ease;ctx.scale(scale,scale);ctx.globalAlpha=q*opacity;ctx.textAlign='center';ctx.fillStyle=color;ctx.shadowColor='#bfcf8966';ctx.shadowBlur=q<1?5:0;ctx.fillText(w,0,0);ctx.restore()}x+=rtl?-(ww+gap):ww+gap;n++}}return lines.length}
- if(hookOn){let ha=ct-hook.start,hf=reduced?1:Math.max(0,Math.min(1,(hook.end-ct)/.45));words(hook.arabic||'','ar',34,165,600,43,'#d7bf77',.1,true,ha,hf);words(hook.urdu||'','ur',68,280,610,100,'#fff0c2',0,true,ha,hf);words(hook.roman||'','roman',26,435,610,33,'#e6d7a7',.15,true,ha,hf)}
- let main=cap.urdu||cap.text||'',size=62;ctx.font=font('ur',size);let lines=wrap(main,600);while(lines.length>3&&size>30){size-=2;ctx.font=font('ur',size);lines=wrap(main,600)}let lh=size*1.85,top=765-(lines.length-1)*lh/2;
- words(cap.arabic||'','ar',38,520,600,52,'#d7bf77',.12);
- words(main,'ur',size,top,600,lh,'#fff0c2',0);
- words(cap.roman||'','roman',24,Math.max(930,top+(lines.length-1)*lh+90),610,33,'#d9e9cf',.24);
- ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.direction='ltr';ctx.textAlign='center'}
+ if(cap){let age=ct-cap.start,left=cap.end-ct,fade=reduced?1:Math.max(0,Math.min(1,left/.28));
+ function label(txt,style,size,x,y,max,color,angle=0,alpha=1){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;ctx.direction=style==='roman'?'ltr':'rtl';ctx.textAlign='center';ctx.fillStyle=color;ctx.shadowColor='#0008';ctx.shadowBlur=0;ctx.shadowOffsetY=3;ctx.font=style==='roman'?'900 '+size+'px Georgia,serif' :font(style,size);let rows=wrap(txt,max);while(rows.length>2&&size>24){size-=3;ctx.font=style==='roman'?'900 '+size+'px Georgia,serif':font(style,size);rows=wrap(txt,max)}for(let j=0;j<rows.length;j++)ctx.fillText(rows[j],0,j*size*(style==='ur'?1.8:1.12));ctx.restore()}
+ if(hookOn){let ha=ct-hook.start,hf=reduced?1:Math.max(0,Math.min(1,ha/.2,(hook.end-ct)/.35));label(hook.arabic||'','ar',28,360,150,600,'#d7bf77',0,hf);label(hook.urdu||'','ur',54,360,250,610,'#fff0c2',-.025,hf);label(hook.roman||'','roman',25,360,370,610,'#e6d7a7',0,hf)}
+ let phrases=cap.phrases||[{urdu:cap.urdu||cap.text,roman:cap.roman}],span=(cap.end-cap.start)/phrases.length,ix=Math.min(phrases.length-1,Math.floor(age/span)),ph=phrases[ix],pa=age-ix*span,pop=reduced?1:Math.min(1,pa/.3),ink=(ix%2?'#d6b9bf':'#b6c9b8');
+ ctx.save();ctx.translate(360,740);ctx.scale(.90+.10*pop,.90+.10*pop);ctx.translate(-360,-740);
+ label(cap.arabic||'','ar',30,520,495,330,'#c8b887',.04,fade*pop);
+ label(ph.urdu||'','ur',76,350,615,590,ink,ix%2?.035:-.035,fade*pop);
+ label((ph.roman||'').toUpperCase(),'roman',82,360,850,610,'#fff5e4',ix%2?-.025:.025,fade*pop);
+ ctx.restore();
+ if(cap.start===33){label('Sallallahu Alaihi Wasallam','roman',23,360,1060,610,'#e6d7a7',0,fade);label('صلى الله عليه وسلم','ar',30,360,1010,600,'#d7bf77',0,fade)}
+ ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.direction='ltr';ctx.textAlign='center'}
  ctx.strokeStyle='#bd9d5955';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(245,1080);ctx.lineTo(475,1080);ctx.stroke();ctx.fillStyle='#a7b99f';ctx.font='400 15px Inter,system-ui';ctx.direction='ltr';ctx.fillText(audio&&!silentMode?'HUM KO BULANA · DRAFT':'SILENT · TIMING DEMO',360,1130);
  ctx.fillStyle='#d1b97888';ctx.fillRect(68,1205,584*Math.min(1,t/CONFIG.duration),2);$('seek').value=t;$('clock').textContent=fmt(t)+' / '+fmt(CONFIG.duration);
 }
