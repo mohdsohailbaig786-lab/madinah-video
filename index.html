@@ -39,7 +39,8 @@ const CONFIG = {
      "urdu": "یہ دل",
      "roman": "ye dil"
     }
-   ]
+   ],
+   "id": "caption-1"
   },
   {
    "start": 6,
@@ -66,7 +67,9 @@ const CONFIG = {
      "urdu": "ہم بھی دیکھیں گے",
      "roman": "hum bhi dekhenge"
     }
-   ]
+   ],
+   "id": "caption-2",
+   "restartEntrance": true
   },
   {
    "start": 20,
@@ -78,14 +81,24 @@ const CONFIG = {
    "arabic": "المحبة",
    "phrases": [
     {
-     "urdu": "دلِ بسمل کا اس در پر",
-     "roman": "Dil-e-bismil ka is dar par"
+     "urdu": "دلِ بسمل کا",
+     "roman": "Dil-e-bismil ka"
     },
     {
-     "urdu": "تماشا ہم بھی دیکھیں گے",
-     "roman": "tamasha hum bhi dekhenge"
+     "urdu": "اس در پر",
+     "roman": "is dar par"
+    },
+    {
+     "urdu": "تماشا",
+     "roman": "tamasha"
+    },
+    {
+     "urdu": "ہم بھی دیکھیں گے",
+     "roman": "hum bhi dekhenge"
     }
-   ]
+   ],
+   "id": "caption-3",
+   "restartEntrance": true
   },
   {
    "start": 26,
@@ -104,7 +117,8 @@ const CONFIG = {
      "urdu": "مدینہ ہم بھی دیکھیں گے",
      "roman": "Madina hum bhi dekhenge"
     }
-   ]
+   ],
+   "id": "caption-4"
   },
   {
    "start": 33,
@@ -123,7 +137,8 @@ const CONFIG = {
      "urdu": "یا رسول اللہ",
      "roman": "Ya Rasool Allah"
     }
-   ]
+   ],
+   "id": "caption-5"
   }
  ],
  "captionStyle": "Editorial kinetic poster: changing phrase compositions, oversized Roman type and Urdu calligraphy; reference-inspired, not exact font reproduction",
@@ -152,12 +167,13 @@ function draw(){let W=canvas.width,H=canvas.height,k=W/720;ctx.setTransform(k,0,
  let glow=ctx.createRadialGradient(360,840,20,360,840,360);glow.addColorStop(0,'#d0b76611');glow.addColorStop(1,'#d0b76600');ctx.fillStyle=glow;ctx.fillRect(0,450,720,830);
  if(!reduced)for(let i=0;i<18;i++){let x=(i*113.7+Math.sin(t*.13+i)*14)%720,y=(i*167.3-t*(2+i%3)+2560)%1280;ctx.globalAlpha=.12+.12*Math.sin(t*.4+i);ctx.fillStyle='#ead59b';ctx.beginPath();ctx.arc(x,y,1+i%2,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
  ctx.textAlign='center';ctx.direction='ltr';ctx.fillStyle='#d3bf87';ctx.font='500 16px Inter,system-ui';ctx.fillText('M A D I N A H   M U N A W W A R A H',360,85);
- let ct=t-CONFIG.captionDelay,hook=CONFIG.hook,hookOn=hook?.enabled&&ct>=hook.start&&ct<hook.end,cap=CONFIG.captions.find(c=>ct>=c.start&&ct<c.end)||(hookOn?{start:hook.start,end:hook.end,urdu:'',roman:'',arabic:''}:null);
- if(cap){let age=ct-cap.start,left=cap.end-ct,fade=reduced?1:Math.max(0,Math.min(1,left/.28));
+ let ct=t-CONFIG.captionDelay,hook=CONFIG.hook,hookOn=hook?.enabled&&ct>=hook.start&&ct<hook.end,capIndex=CONFIG.captions.findIndex(c=>ct>=c.start&&ct<c.end),cap=CONFIG.captions[capIndex]||(hookOn?{start:hook.start,end:hook.end,urdu:'',roman:'',arabic:''}:null);
+ // Select by occurrence index, NEVER by text: identical consecutive lines must replay.
+ if(cap){let age=ct-cap.start,left=cap.end-ct,entrance=reduced||!cap.restartEntrance?1:Math.min(1,Math.max(0,age/.5)),fade=(reduced?1:Math.max(0,Math.min(1,left/.28)))*entrance;canvas.dataset.captionOccurrence=cap.id||String(capIndex);canvas.dataset.captionAge=age.toFixed(2);
  function label(txt,style,size,x,y,max,color,angle=0,alpha=1){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;ctx.direction=style==='roman'?'ltr':'rtl';ctx.textAlign='center';ctx.fillStyle=color;ctx.shadowColor='#0008';ctx.shadowBlur=0;ctx.shadowOffsetY=3;ctx.font=style==='roman'?'900 '+size+'px Georgia,serif' :font(style,size);let rows=wrap(txt,max);while(rows.length>2&&size>24){size-=3;ctx.font=style==='roman'?'900 '+size+'px Georgia,serif':font(style,size);rows=wrap(txt,max)}for(let j=0;j<rows.length;j++)ctx.fillText(rows[j],0,j*size*(style==='ur'?1.8:1.12));ctx.restore()}
  if(hookOn){let ha=ct-hook.start,hf=reduced?1:Math.max(0,Math.min(1,ha/.2,(hook.end-ct)/.35));label(hook.arabic||'','ar',28,360,150,600,'#d7bf77',0,hf);label(hook.urdu||'','ur',54,360,250,610,'#fff0c2',-.025,hf);label(hook.roman||'','roman',25,360,370,610,'#e6d7a7',0,hf)}
  let phrases=cap.phrases||[{urdu:cap.urdu||cap.text,roman:cap.roman}],span=(cap.end-cap.start)/phrases.length,ix=Math.min(phrases.length-1,Math.floor(age/span)),ph=phrases[ix],pa=age-ix*span,pop=reduced?1:Math.min(1,pa/.3),ink=(ix%2?'#d6b9bf':'#b6c9b8');
- ctx.save();ctx.translate(360,740);ctx.scale(.90+.10*pop,.90+.10*pop);ctx.translate(-360,-740);
+ canvas.dataset.captionPhrase=ph.roman||'';ctx.save();ctx.translate(360,740);let entranceScale=cap.restartEntrance?(.86+.14*entrance):1;ctx.scale((.90+.10*pop)*entranceScale,(.90+.10*pop)*entranceScale);ctx.translate(-360,-740);
  label(cap.arabic||'','ar',30,520,495,330,'#c8b887',.04,fade*pop);
  label(ph.urdu||'','ur',76,350,615,590,ink,ix%2?.035:-.035,fade*pop);
  label((ph.roman||'').toUpperCase(),'roman',82,360,850,610,'#fff5e4',ix%2?-.025:.025,fade*pop);
