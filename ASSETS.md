@@ -41,3 +41,25 @@ The fonts are not modified or resold. This register preserves author credits and
 - Read-only technical reference: https://github.com/mohdsohailbaig786-lab/arabia-video/blob/main/index.html
 - No build step, APIs, keys or server uploads. canvas.captureStream + MediaRecorder; chosen audio passes through MediaStreamAudioDestinationNode. MP4 preferred, WebM fallback. Exports take real time; tab must remain visible. 720 × 1280 or 540 × 960, 24 fps target. Redmi 8 performance is untested.
 - Synthetic audio may be used ONLY during export verification. It is not a naat, not bundled, not a default soundtrack.
+
+
+## Same-naat follow-up search — 28 November 2026
+
+Owner specifically requested another freely reusable, vocals-only rendition of **Main Sadqay Ya Rasool Allah**, not the Atif Aslam recording. Searches included Sadqay/Sadqe/Sadkay/Mein spellings with “no copyright”, “copyright free”, “Creative Commons”, “free to use” and “reuse”. **No qualifying rendition was verified from the inspected sources.** This is a limited search result, not proof none exists. No audio was downloaded or committed; the silent fallback and local-upload path remain unchanged.
+
+Inspected candidates and decisions:
+
+- NOW VOCALS: https://www.youtube.com/watch?v=UwbT_bNuE9U — identifies the voice as Atif Aslam and describes removing music. Its description invokes fair use of someone else’s copyrighted material, not creator permission for reuse. Rejected: excluded Atif recording and no verified reuse grant.
+- Aqib Farid: https://www.youtube.com/watch?v=GPGTiGeKNiw — title explicitly says “Vocals & Duff Only”. Description also says without instruments, an unresolved inconsistency; the no-instruments condition is not established. No explicit reuse permission was found in the inspected description. Not selected.
+- Sayed Omar: https://www.youtube.com/watch?v=nGTcbLnjnbw — description credits vocals to Sayed Omar and lyrics to Fatima Najeeb; no reuse grant or explicit instrument-free assurance found in inspected description. Not selected.
+- Owais Raza Qadri: https://www.youtube.com/watch?v=rbw0RgC1PxM — distributor metadata carries a 2023 recording copyright notice for Owais Raza Qadri; no free license established.
+- Download listing: https://mp3naat.com/download/main-sadqe-ya-rasool-allah-by-owais-raza-qadri/ — says downloads must accord with applicable copyright permissions; not a grant to remix/re-publish.
+- https://www.urdupoint.com/islam/naat-sharif/mein-sadqay-ya-rasool-allah-169.html and https://hamariweb.com/islam/mein_sadqay_ya_rasool_allah_np3290.aspx — free listening/download listings did not establish reuse permission. A similarly named kalaam is not assumed to have identical lyrics.
+- https://www.youtube.com/watch?v=Uj4Y3Chj9aY — private video, not inspectable as a licensing source. Another search hit, https://www.youtube.com/watch?v=HaDA_ScrZq0 , resolved to Qurbaan Jani rather than the requested naat.
+- https://archive.org/search?query=%22main+sadqay%22 — no metadata results for this query.
+- https://commons.wikimedia.org/w/index.php?search=Main+Sadqay+Ya+Rasool+Allah&title=Special:MediaSearch&type=audio — no results for this audio query.
+- https://soundcloud.com/search/sounds?q=main%20sadqay%20ya%20rasool%20allah — 37 unfiltered tracks included Atif versions and Aqib Farid Vocals & Duff Only; none was assumed licensed from being listed. Applying the commercial-modification license filter returned no results: https://soundcloud.com/search/sounds?q=main%20sadqay%20ya%20rasool%20allah&filter.license=to_modify_commercially .
+
+No permission statement is quoted as a license because none sufficient for this use was verified. Do not treat a “no copyright” search hit, free download, music-removal edit, or fair-use disclaimer as permission. A future file needs a verifiable rights-holder grant covering the recording and applicable underlying rights, plus confirmation of vocals-only content.
+
+**Review status:** draft remains live for owner phone review; no owner sign-off recorded. This follow-up only updates this rights register, not the film, image, timings or app.
