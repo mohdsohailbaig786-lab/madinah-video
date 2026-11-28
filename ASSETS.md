@@ -75,3 +75,10 @@ Testing: self-contained 390px recorder layout and microphone-denial fallback pre
 ## Editable teleprompter
 
 Added local script editing (Urdu/Roman Urdu, per-line automatic direction), localStorage persistence with failure notice, adjustable 18–64px font and 5–80px/s scroll speed. Three-second countdown, start/pause, script tap/Enter toggle, reset, and immersive full-screen layout with Escape/exit. Opt-in recording integration starts the prompt when microphone recording begins, with recorder timer and stop button in the prompt toolbar. Hidden tabs pause scrolling. Initial sample is derived from CONFIG; no copyrighted naat lyrics fetched or embedded. Editing prompt does not change exported caption CONFIG. Full-screen is a viewport overlay, not a browser Fullscreen API dependency. Script is limited to 30,000 characters; recordings and prompt remain local.
+
+
+## Current original kalaam draft — supersedes earlier sample-caption notes
+
+Title: **Madina Bulaa Raha Hai**. Eight lines supplied by the owner through this chat as original content written for him, expressly free for him to use. This is not Main Sadqay Ya Rasool Allah and no copyrighted source lyrics or recording were copied. Owner and aalim review remains pending; no religious endorsement is claimed.
+
+CONFIG at the top of index.html now has the title, review notice, teleprompterDefault and eight Urdu/paired Roman captions, each four seconds (0–32 seconds). These are placeholder timings, not synchronized to a committed recording. Full honorific added after Ya Rasool Allah. Teleprompter default is each Roman couplet followed by the corresponding Urdu couplet. Existing custom saved scripts remain untouched; unchanged old sample text migrates to the new default. Editing prompt still does not alter caption CONFIG. No audio bundled; microphone/local upload and export paths unchanged.
