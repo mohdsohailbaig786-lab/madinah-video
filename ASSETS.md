@@ -63,3 +63,10 @@ Inspected candidates and decisions:
 No permission statement is quoted as a license because none sufficient for this use was verified. Do not treat a “no copyright” search hit, free download, music-removal edit, or fair-use disclaimer as permission. A future file needs a verifiable rights-holder grant covering the recording and applicable underlying rights, plus confirmation of vocals-only content.
 
 **Review status:** draft remains live for owner phone review; no owner sign-off recorded. This follow-up only updates this rights register, not the film, image, timings or app.
+
+
+## Browser voice recorder — 28 November 2026
+
+The studio now offers an opt-in local microphone recorder (audio-only MediaRecorder, MP4 preferred then WebM/Opus), a timer and level meter, CONFIG-derived static prompt, playback, re-record, raw audio download and use-as-soundtrack. No recording is uploaded. Microphone access is requested only after pressing Naat record karein. Hidden-tab recording is stopped; maximum recording length is ten minutes. Save the raw file before reloading. The film remains a 28-second silent timing draft until audio is chosen; recording does not transcribe or retime CONFIG. Underlying lyrics/melody rights remain separate from ownership of the recording. No music or SFX added.
+
+Testing: self-contained 390px recorder layout and microphone-denial fallback previewed without overflow or script errors. Actual live-page and recording/export checks are documented in the review report. Physical microphone quality, permission behaviour and performance on the owner's phone remain untested.
