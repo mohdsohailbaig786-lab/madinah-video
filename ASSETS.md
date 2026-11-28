@@ -82,3 +82,12 @@ Added local script editing (Urdu/Roman Urdu, per-line automatic direction), loca
 Title: **Madina Bulaa Raha Hai**. Eight lines supplied by the owner through this chat as original content written for him, expressly free for him to use. This is not Main Sadqay Ya Rasool Allah and no copyrighted source lyrics or recording were copied. Owner and aalim review remains pending; no religious endorsement is claimed.
 
 CONFIG at the top of index.html now has the title, review notice, teleprompterDefault and eight Urdu/paired Roman captions, each four seconds (0–32 seconds). These are placeholder timings, not synchronized to a committed recording. Full honorific added after Ya Rasool Allah. Teleprompter default is each Roman couplet followed by the corresponding Urdu couplet. Existing custom saved scripts remain untouched; unchanged old sample text migrates to the new default. Editing prompt still does not alter caption CONFIG. No audio bundled; microphone/local upload and export paths unchanged.
+
+
+## Current owner-confirmed kalaam update — 28 November 2026
+
+This section supersedes the earlier original-kalaam caption/default-prompt notes above. Active excerpt: **Hum Ko Bulana**, credited to **Allama Nisar Ali Ujagar**, a contemporary credited poet. This is NOT asserted public domain or freely licensed. Reuse rights were not independently cleared; owner explicitly chose this text and accepted responsibility for text use. Intended reciter: owner himself, in his own voice. No audio recording is committed. Ownership of a new recording does not itself clear the underlying composition. Subject to owner and aalim review before distribution; live site remains a review draft, not sign-off.
+
+Text references checked earlier: https://www.naat-hindi.com/2017/08/ham-ko-bulana-ya-rasoolallah.html and https://naatseekho.blogspot.com/2024/11/blog-post.html . Sources have wording variants; selected excerpt follows the owner-confirmed wording, including **bulana**, not **bhulana mat**.
+
+CONFIG in index.html: duration 39 seconds; five caption intervals 0–6, 6–20, 20–26 (intentional repeat), 26–33, 33–39. Urdu main, Roman subline, Arabic accent; full Sallallahu Alaihi Wasallam honorific supplied. Hook remains an optional non-shifting 0–2.5-second overlay. Teleprompter default uses the same excerpt; custom local edits stay local. These are owner-supplied timestamps, not independently measured against an audio file. Owner recording has not been supplied here for listening.
